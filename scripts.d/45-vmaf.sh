@@ -3,12 +3,12 @@
 SCRIPT_REPO="https://github.com/Netflix/vmaf.git"
 SCRIPT_COMMIT="cf677baaa039723876fff8c2677164f25102e684"
 
-# Vulkan fork of libvmaf, built instead of the above with the `vkvmaf` addin.
+# Vulkan fork of libvmaf, built instead of the above with the `vulkan-vmaf` addin.
 SCRIPT_REPO2="https://github.com/Xaymar/vmaf.git"
 SCRIPT_COMMIT2="3916040a5cfc481590cbb98ca85bbf05b13265f1"
 
-vkvmaf() {
-    [[ $ADDINS_STR == *vkvmaf* ]]
+vulkan_vmaf() {
+    [[ $ADDINS_STR == *vulkan-vmaf* ]]
 }
 
 ffbuild_enabled() {
@@ -17,7 +17,7 @@ ffbuild_enabled() {
 
 ffbuild_depends() {
     echo base
-    if vkvmaf; then
+    if vulkan_vmaf; then
         # headers & glslc for the Vulkan feature extractors
         echo vulkan
     fi
@@ -29,7 +29,7 @@ ffbuild_dockerdl() {
 }
 
 ffbuild_dockerbuild() {
-    if vkvmaf; then
+    if vulkan_vmaf; then
         cd xaymar
     else
         cd netflix
@@ -50,7 +50,7 @@ ffbuild_dockerbuild() {
         -Denable_float=true
     )
 
-    if vkvmaf; then
+    if vulkan_vmaf; then
         myconf+=( -Denable_vulkan=true )
     fi
 
