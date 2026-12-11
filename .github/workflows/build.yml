@@ -132,6 +132,7 @@ jobs:
         if: ${{ matrix.arch == 'x86' }}
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 1
           name: download-cache
           overwrite: true
           path: .cache/cache.tar.gz
@@ -408,6 +409,7 @@ jobs:
       - name: Upload artifacts
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 1
           name: ffmpeg-${{ steps.strs.outputs.artifact_slug }}
           overwrite: true
           path: artifacts/*
