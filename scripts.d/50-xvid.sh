@@ -4,11 +4,15 @@ SCRIPT_REPO="https://svn.xvid.org/trunk/xvidcore"
 SCRIPT_REV="2204"
 
 ffbuild_enabled() {
+    # Disabled in this fork: svn.xvid.org refuses anonymous checkouts (HTTP 401/403),
+    # which fails the whole download step. Not needed for our use.
+    return -1
     [[ $VARIANT == lgpl* ]] && return -1
     return 0
 }
 
 ffbuild_dockerdl() {
+    return 0 # disabled, see ffbuild_enabled
     echo "retry-tool sh -c \"rm -rf xvid && svn --non-interactive checkout --username 'anonymous' --password '' '${SCRIPT_REPO}@${SCRIPT_REV}' xvid\" && cd xvid"
 }
 
